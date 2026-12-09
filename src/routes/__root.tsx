@@ -4,9 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { SiteHeader } from "../components/SiteHeader";
+import { MobileShell } from "../components/MobileShell";
+import { FlickProvider } from "../lib/flickData";
 
 function NotFoundComponent() {
   return (
@@ -73,11 +76,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isDesktopRoute = pathname.startsWith("/manager") || pathname.startsWith("/model3d");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <Outlet />
+      <FlickProvider>
+        <SiteHeader />
+        {isDesktopRoute ? (
+          <Outlet />
+        ) : (
+          <MobileShell>
+            <Outlet />
+          </MobileShell>
+        )}
+      </FlickProvider>
     </QueryClientProvider>
   );
 }

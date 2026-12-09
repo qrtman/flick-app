@@ -23,3 +23,10 @@ dist-ssr
 .idea
 .DS_Store
 *.sw?
+
+# Blender: generated renders, frame dumps, autosave backups, ffmpeg caches
+blender/scenes/renders/
+blender/frames/
+*.blend1
+__pycache__/
+assets/sound/fx/norm/

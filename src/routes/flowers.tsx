@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Flower2, Camera, Droplets, Sun, Sparkles, Loader2, Bell } from "lucide-react";
+import { Flower2, Camera, Droplets, Sun, Sparkles, Loader2, Bell, ArrowLeft } from "lucide-react";
 import { identifyImage, type FlowerResult } from "../lib/identify";
 
 export const Route = createFileRoute("/flowers")({
@@ -45,149 +45,135 @@ function Flowers() {
 
   const nextWatering = result
     ? new Date(Date.now() + result.wateringDays * 86400000).toLocaleDateString("en-GB", {
-        weekday: "long",
+        weekday: "short",
         day: "numeric",
-        month: "long",
+        month: "short",
       })
     : null;
 
   return (
-    <main className="mx-auto max-w-4xl px-5 py-12">
-      <h1 className="flex items-center gap-3 font-display text-5xl font-semibold">
-        <Flower2 className="size-10 text-brand" /> Flick Flowers
-      </h1>
-      <p className="mt-3 max-w-xl text-muted-foreground">
-        Photograph your plant and the AI will identify the species, tell you how often to water it,
-        and share tailored care tips.
-      </p>
+    <main className="space-y-4">
+      <Link
+        to="/living"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-3.5" /> Back to Flick Living
+      </Link>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) onFile(f);
-            }}
-          />
-          <button
-            onClick={() => fileRef.current?.click()}
-            disabled={loading}
-            className="flex w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed bg-card p-10 text-center transition hover:border-primary"
-          >
-            {photo ? (
-              <img src={photo} alt="Your flower" className="max-h-64 rounded-2xl object-cover" />
-            ) : (
-              <>
-                <span className="grid size-16 place-items-center rounded-full bg-secondary">
-                  <Camera className="size-7 text-primary" />
-                </span>
-                <span className="font-semibold">Take or upload a photo</span>
-                <span className="text-sm text-muted-foreground">
-                  Point the camera at your plant
-                </span>
-              </>
-            )}
-            {photo && <span className="text-sm font-medium text-primary">Choose a different photo</span>}
-          </button>
+      <div>
+        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold">
+          <Flower2 className="size-6 text-emerald-600" /> Flick Flowers
+        </h1>
+        <p className="text-xs text-muted-foreground">
+          Optional lifestyle add-on · AI plant care &amp; watering schedule.
+        </p>
+      </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
-            {(
-              [
-                ["Monstera", "monstera.jpg"],
-                ["Moth Orchid", "orchid.jpg"],
-                ["Peace Lily", "peace-lily.jpg"],
-              ] as const
-            ).map(([label, sample]) => (
-              <button
-                key={sample}
-                type="button"
-                onClick={() => {
-                  setPhoto(null);
-                  void analyze({ fileName: sample });
-                }}
-                className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium hover:bg-primary hover:text-primary-foreground"
-              >
-                Try: {label}
-              </button>
-            ))}
-          </div>
-
-          {loading && (
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" /> AI is analyzing the photo…
-            </p>
+      <div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) onFile(f);
+          }}
+        />
+        <button
+          onClick={() => fileRef.current?.click()}
+          disabled={loading}
+          className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed bg-card p-6 text-center transition hover:border-primary"
+        >
+          {photo ? (
+            <img src={photo} alt="Your flower" className="max-h-40 rounded-xl object-cover" />
+          ) : (
+            <>
+              <span className="grid size-12 place-items-center rounded-full bg-secondary">
+                <Camera className="size-5 text-primary" />
+              </span>
+              <span className="text-xs font-semibold">Take or upload plant photo</span>
+            </>
           )}
-          {error && (
-            <p className="mt-4 rounded-xl bg-destructive/15 px-4 py-3 text-sm font-medium text-destructive">
-              {error}
-            </p>
-          )}
+        </button>
+
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {(
+            [
+              ["Monstera", "monstera.jpg"],
+              ["Moth Orchid", "orchid.jpg"],
+              ["Peace Lily", "peace-lily.jpg"],
+            ] as const
+          ).map(([label, sample]) => (
+            <button
+              key={sample}
+              type="button"
+              onClick={() => {
+                setPhoto(null);
+                void analyze({ fileName: sample });
+              }}
+              className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium hover:bg-primary hover:text-primary-foreground"
+            >
+              Try: {label}
+            </button>
+          ))}
         </div>
 
-        {result && (
-          <div className="space-y-4">
-            <div className="rounded-3xl bg-primary p-6 text-primary-foreground">
-              <p className="text-sm opacity-70">{result.latinName}</p>
-              <h2 className="font-display text-3xl font-semibold">{result.name}</h2>
-              <div className="mt-4 flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4">
-                <Droplets className="size-6 shrink-0" />
-                <div>
-                  <p className="font-semibold">Water every {result.wateringDays} days</p>
-                  <p className="text-sm opacity-80">{result.waterAmount}</p>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-primary-foreground/10 p-4">
-                <Sun className="size-6 shrink-0" />
-                <p className="text-sm">{result.lightNeeds}</p>
-              </div>
-            </div>
-
-            <div className="rounded-3xl border bg-card p-6">
-              <p className="flex items-center gap-2 font-semibold">
-                <Sparkles className="size-5 text-accent" /> Care tips
-              </p>
-              <ul className="mt-3 space-y-2 text-sm">
-                {result.careTips.map((tip) => (
-                  <li key={tip} className="rounded-xl bg-secondary px-4 py-2.5">
-                    {tip}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              onClick={() => setReminders((r) => [...r, result.name])}
-              disabled={reminders.includes(result.name)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3 font-semibold text-brand-foreground disabled:opacity-60"
-            >
-              <Bell className="size-4" />
-              {reminders.includes(result.name)
-                ? `Reminder active – next watering ${nextWatering}`
-                : "Turn on watering reminders"}
-            </button>
-          </div>
+        {loading && (
+          <p className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Loader2 className="size-4 animate-spin" /> Identifying plant…
+          </p>
+        )}
+        {error && (
+          <p className="mt-3 rounded-xl bg-destructive/15 px-3 py-2 text-xs font-medium text-destructive">
+            {error}
+          </p>
         )}
       </div>
 
-      {reminders.length > 0 && (
-        <section className="mt-8 rounded-3xl border bg-card p-6">
-          <h2 className="font-semibold">Your plants with reminders</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {reminders.map((r) => (
-              <span
-                key={r}
-                className="flex items-center gap-2 rounded-full bg-brand/20 px-4 py-2 text-sm font-medium"
-              >
-                <Flower2 className="size-4 text-brand" /> {r}
-              </span>
-            ))}
+      {result && (
+        <div className="space-y-3">
+          <div className="rounded-2xl bg-primary p-4 text-primary-foreground">
+            <p className="text-[11px] opacity-75">{result.latinName}</p>
+            <h2 className="font-display text-xl font-semibold">{result.name}</h2>
+            <div className="mt-3 flex items-start gap-2.5 rounded-xl bg-white/10 p-3 text-xs">
+              <Droplets className="mt-0.5 size-4 shrink-0" />
+              <div>
+                <p className="font-semibold">Water every {result.wateringDays} days</p>
+                <p className="opacity-80">{result.waterAmount}</p>
+              </div>
+            </div>
+            <div className="mt-2 flex items-start gap-2.5 rounded-xl bg-white/10 p-3 text-xs">
+              <Sun className="mt-0.5 size-4 shrink-0" />
+              <p>{result.lightNeeds}</p>
+            </div>
           </div>
-        </section>
+
+          <div className="rounded-2xl border bg-card p-4">
+            <p className="flex items-center gap-1.5 text-xs font-semibold">
+              <Sparkles className="size-4 text-accent" /> Care tips
+            </p>
+            <ul className="mt-2 space-y-1.5 text-xs">
+              {result.careTips.map((tip) => (
+                <li key={tip} className="rounded-xl bg-secondary/75 px-3 py-2">
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button
+            onClick={() => setReminders((r) => [...r, result.name])}
+            disabled={reminders.includes(result.name)}
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+          >
+            <Bell className="size-3.5" />
+            {reminders.includes(result.name)
+              ? `Reminder active · Next ${nextWatering}`
+              : "Enable watering reminders"}
+          </button>
+        </div>
       )}
     </main>
   );

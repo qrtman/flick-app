@@ -1,0 +1,143 @@
+﻿Guidelines for Final Business Presentations (15%, team score) 
+1. The final presentations will take place offline during our regular class time on December 8 and 10, 2026. 
+
+
+2. All team members must equally contribute to the creation of presentation material. No free riders!
+
+
+3. Preferably, all team members should present their part. You will not be judged on your English skills. Teamwork, clarity of the message, passion, and energy are more important. Ensure you have smooth transitions between all presenters. I believe in your creativity and professionalism. 
+
+
+4. Presentations should be very well-prepared (practice, practice, practice) and not exceed 14 minutes per team (including Q&A). Although the best presentations are often the shortest and most succinct, you need to include all key parts of your business plan. 
+
+
+5. During the Q&A, each team can receive a maximum of 2 questions from the audience. Asking good, quality questions will contribute to your final "participation" score. The teams need to be prepared for the possible questions. 
+
+
+6. The presentations should be formal. "Formal" doesn't mean "boring"; therefore, try to make your presentation very interesting, creative, persuasive and unique. Make your audience go "Wow!!!". Imagine that your audience are business investors, and you are trying to persuade them to fund your venture. 
+
+
+7. You must present a prototype, whether it's physical, digital, or a combination of both. This can include a low-fidelity prototype, a sketch, a photo, or a 3D model, among other options. You can demonstrate how your product/service works on the classroom stage or opt to save time by creating and showcasing a brief video (30-60 seconds). 
+
+8. The audience must be respectful towards other teams by being attentive to their presentations (no chatting, no using mobile devices). You can learn a lot from each other, reflect on your own presentation, and get some insights for your future assignments in other courses. 
+
+9. All presenting teams must come 10 min earlier and upload their ppt to the desktop (or open Canva). Double check if your files open well and the sound works well. 10. One team member needs to upload the team’s ppt material (Canva link or pdf) to the I-Class by December 8, 2026. You will receive a team score. 
+
+11. The best 3 teams will receive extra points. 
+
+12. The evaluation criteria are as follows: a. Content (idea, creativity, feasibility, handling questions, etc.) & organization (7) b. Delivery (body language, voice tone, etc.) (5) c. Visual Aids (3) 
+
+13. The order of presentations will be decided in class on Nov. 10 (Tue): December 8 (Tue): teams # December 10 (Thu): teams # 
+Easy life - Smart home/EcoLife/NeoHome/Flick 
+
+
+Flick offers smart living and lifestyle. The system combines an app with physical products, like safe and protected bike storage with a built in locker. 
+
+
+
+
+Mission- Amir
+Vision - Amir
+Key value points - Amir
+Target market & country - Sweden, Kazakhstan, Spain, Lettland, Malta
+Business model - Explain the product and the app - Amir
+Business model Canvas
+Competitor analysis -
+Swot analysis - Vendela
+
+
+Strengths
+	Weaknesses
+	* App has many features so it suits for many people's different lives. 
+* Collecting many features in one app to minimise different apps
+* Double revenue model
+* Benefit for property owners and residents
+* Hands-free access provides a seamless user experience
+	* New company without reference clients or brand
+* A large number of features can lead to a loss of focus
+* Requires installation, maintenance, and support
+* Dependent on property owners’ willingness to invest
+* Long sales cycles when dealing with real estate companies and housing cooperatives
+	Opportunities
+	Threats
+	* Housholds recycling has increased
+* Small apartments (bike dosent fit)
+* An increasing number of bicycles and e-bikes, and consequently a greater need for secure storage
+* Building new construction where the solution can be integrated from the start
+	* Different countries have different recycling systems
+* GDPR-related requirements (registration numbers, attendance, movement patterns)
+* Economic conditions and high construction costs are leading property owners to cut back on investments.
+	
+
+Pestle analys - Vendela
+
+
+Sustainability strategy - Kuvonchbek
+Statistics - Kuvonchbek
+Customer Persona- Karmen
+Marketing strategy - Karmen
+Revenue plan - Fazliddin
+Retail strategy - Fazliddin 
+Presentation of everyone in the group/title and picture
+Future plans - the company in 10 years - expand in EU. - 
+
+
+Sources/Citation
+
+
+
+
+App - Business model
+* Bike lock
+* Trash reminder
+* waste identify
+* door opener
+* food expire reminder
+* gate opener for cars
+* smart curtains, lights
+
+
+
+
+Statistics Supporting Flick's Business
+Concept
+1. Waste Management and Recycling
+According to Spain's National Statistics Institute (INE, 2026), 79.0% of Spanish households always or almost always recycle plastic bottles, while 9.2% never or almost never do so
+(2025).
+In 2024, Spain collected 6.3 million tonnes of municipal waste separately and 16.9 million tonnes as mixed waste. Separate collection increased by 15.5% compared with 2023 (INE,
+2026).
+These figures show the importance of improving household waste separation. Flick's waste reminders and identification function can help residents remember collection days and identify the correct waste categories according to local recycling rules.
+2. Bicycle Ownership, Usage and Theft
+The 2026 Bicycle Barometer in Spain found that 65.2% of people aged 14–70 had a bicycle available for personal use. Additionally, 54.0% used bicycles with some frequency, 23.6% used them at least once or twice per week, and approximately 5% had access to an electric bicycle (GESOP & RedBici, 2026).
+Bicycle theft remains a concern: 14.6% of bicycle users had experienced at least one theft during the previous five years. Among those affected, 25.2% stopped using their bicycles as a result.
+The survey also found that only 18.3% considered bicycle parking facilities in their municipality sufficient, while 39.2% considered them insufficient and 36.1% reported that such facilities were unavailable. Furthermore, 85.6% supported providing more secure bicycle parking (GESOP & RedBici, 2026).
+These findings support Flick's secure bicycle-storage solution, which aims to provide apartment residents with convenient and protected storage for regular and electric bicycles.
+
+
+Household Food Waste and Expiration Dates
+According to Spain's Ministry of Agriculture, Fisheries and Food (MAPA, 2026), Spanish households wasted approximately 1,101.8 million kilograms or litres of food and beverages in 2025. This represented 97.5% of total food waste measured in Spain.
+Of this household waste:
+• 854.3 million kg/litres came from unused products.
+• 247.5 million kg/litres came from prepared meals and recipes.
+• 68.8% of households discarded unused food products.
+• 30.6% of households discarded prepared meals or recipes.
+Deterioration and passing the expiry date are among the reasons unused food products are discarded. However, the report does not provide a separate national percentage for food discarded specifically because of expiry dates.
+Flick's food-expiration reminders can help residents keep track of stored products, avoid forgetting food and potentially reduce unnecessary household food waste.
+Sustainability Strategy
+Flick aims to make sustainable living easier by integrating environmentally responsible habits into residents' everyday routines. Its main focus is reducing household waste and encouraging more efficient use of resources through simple everyday solutions.
+Environmental Sustainability
+Flick focuses on three main environmental areas:
+• Food waste reduction: Expiration reminders help residents track food products and avoid forgetting them until they spoil.
+• Waste management and recycling: Collection reminders and sorting guidance help residents follow local recycling rules and separate waste correctly.
+• Sustainable transportation and energy use: Secure bicycle storage encourages bicycle use among apartment residents, while smart lighting and curtain controls can help manage electricity use and natural light.
+The actual environmental impact of these features will depend on residents' usage and participation.
+Social and Economic Sustainability
+Flick also aims to improve everyday life in residential communities by making household tasks more convenient and accessible, while encouraging better waste-management habits.
+For long-term sustainability, Flick will aim to use durable and energy-efficient devices. It will also consider repairable components and replaceable parts to reduce electronic waste and replacement costs.
+Measuring Sustainability Performance
+Flick will measure its sustainability performance through indicators such as potentially prevented food waste, resident participation in recycling guidance, bicycle-storage usage and estimated electricity savings. These indicators will help evaluate progress and identify areas for improvement as the company expands.
+References
+GESOP & Red de Ciudades y Territorios por la Bicicleta. (2026). Barómetro de la bicicleta en España 2026: Resumen ejecutivo. https://www.redbici.org/wp- content/uploads/2026/11/Barometro-Bicicleta-2026.pdf
+Instituto Nacional de Estadística. (2026, March 30). Living Conditions Survey (LCS): Module on energy and the environment. Year 2025. https://ine.es/dyngs/Prensa/en/m1ECV2025.htm
+Instituto Nacional de Estadística. (2026, November 10). Statistics on the collection and treatment of waste. Year 2024. https://www.ine.es/dyngs/Prensa/ERTR2024.htm
+Ministerio de Agricultura, Pesca y Alimentación. (2026). Informe anual de desperdicio alimentario 2025. https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/agricultura/Documents/2 026/100926-informe-desperdicio-alimentario-2025.pdf

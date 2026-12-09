@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FlowersRouteImport } from './routes/flowers'
 import { Route as ImproveRouteImport } from './routes/improve'
 import { Route as LivingRouteImport } from './routes/living'
+import { Route as ManagerRouteImport } from './routes/manager'
+import { Route as Model3dRouteImport } from './routes/model3d'
+import { Route as PlansRouteImport } from './routes/plans'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +37,39 @@ const LivingRoute = LivingRouteImport.update({
   path: '/living',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ManagerRoute = ManagerRouteImport.update({
+  id: '/manager',
+  path: '/manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Model3dRoute = Model3dRouteImport.update({
+  id: '/model3d',
+  path: '/model3d',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/flowers': typeof FlowersRoute
   '/improve': typeof ImproveRoute
   '/living': typeof LivingRoute
+  '/manager': typeof ManagerRoute
+  '/model3d': typeof Model3dRoute
+  '/plans': typeof PlansRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/flowers': typeof FlowersRoute
   '/improve': typeof ImproveRoute
   '/living': typeof LivingRoute
+  '/manager': typeof ManagerRoute
+  '/model3d': typeof Model3dRoute
+  '/plans': typeof PlansRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +77,38 @@ export interface FileRoutesById {
   '/flowers': typeof FlowersRoute
   '/improve': typeof ImproveRoute
   '/living': typeof LivingRoute
+  '/manager': typeof ManagerRoute
+  '/model3d': typeof Model3dRoute
+  '/plans': typeof PlansRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/flowers' | '/improve' | '/living'
+  fullPaths:
+    | '/'
+    | '/flowers'
+    | '/improve'
+    | '/living'
+    | '/manager'
+    | '/model3d'
+    | '/plans'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/flowers' | '/improve' | '/living'
-  id: '__root__' | '/' | '/flowers' | '/improve' | '/living'
+  to:
+    | '/'
+    | '/flowers'
+    | '/improve'
+    | '/living'
+    | '/manager'
+    | '/model3d'
+    | '/plans'
+  id:
+    | '__root__'
+    | '/'
+    | '/flowers'
+    | '/improve'
+    | '/living'
+    | '/manager'
+    | '/model3d'
+    | '/plans'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +116,9 @@ export interface RootRouteChildren {
   FlowersRoute: typeof FlowersRoute
   ImproveRoute: typeof ImproveRoute
   LivingRoute: typeof LivingRoute
+  ManagerRoute: typeof ManagerRoute
+  Model3dRoute: typeof Model3dRoute
+  PlansRoute: typeof PlansRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +151,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manager': {
+      id: '/manager'
+      path: '/manager'
+      fullPath: '/manager'
+      preLoaderRoute: typeof ManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/model3d': {
+      id: '/model3d'
+      path: '/model3d'
+      fullPath: '/model3d'
+      preLoaderRoute: typeof Model3dRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   FlowersRoute: FlowersRoute,
   ImproveRoute: ImproveRoute,
   LivingRoute: LivingRoute,
+  ManagerRoute: ManagerRoute,
+  Model3dRoute: Model3dRoute,
+  PlansRoute: PlansRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

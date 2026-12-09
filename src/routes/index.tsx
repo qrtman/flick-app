@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import {
   DoorOpen,
   DoorClosed,
@@ -10,197 +9,296 @@ import {
   Lock,
   LockOpen,
   Nfc,
-  Vote,
   Recycle,
+  AlertTriangle,
   ChevronRight,
+  Zap,
+  Leaf,
+  Box,
 } from "lucide-react";
+import { PLANS, useFlick } from "../lib/flickData";
 
 export const Route = createFileRoute("/")({
   component: Home,
 });
 
 function Home() {
-  const [door, setDoor] = useState(false);
-  const [gate, setGate] = useState(false);
-  const [lights, setLights] = useState(true);
-  const [curtains, setCurtains] = useState(false);
-  const [locked, setLocked] = useState(true);
-  const [scanning, setScanning] = useState(false);
+  const {
+    doorOpen,
+    toggleDoor,
+    gateOpening,
+    triggerGate,
+    lightsOn,
+    lightLevel,
+    setLightsOn,
+    setLightLevel,
+    curtainPct,
+    setCurtainPct,
+    bikeLocked,
+    bikeScanning,
+    triggerBikeNfc,
+    foods,
+    savedFoodKg,
+    scansCount,
+    activePlan,
+  } = useFlick();
 
-  const toggleLock = () => {
-    setScanning(true);
-    setTimeout(() => {
-      setLocked((l) => !l);
-      setScanning(false);
-    }, 1200);
-  };
+  const plan = PLANS.find((p) => p.id === activePlan) ?? PLANS[0];
+  const urgentFood = [...foods].sort((a, b) => a.date.localeCompare(b.date))[0];
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-10">
-      <p className="text-sm font-medium text-muted-foreground">Good morning, Sofia</p>
-      <h1 className="mt-1 font-display text-4xl font-semibold md:text-5xl">
-        Residencial Diagonal · Apt 4B, Barcelona
-      </h1>
+    <main className="space-y-4">
+      {/* Greeting & Resident Context */}
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">Good morning, Sofia</p>
+          <h1 className="font-display text-2xl font-semibold leading-tight">
+            Residencial Diagonal
+          </h1>
+          <p className="text-xs text-muted-foreground">Apt 4B · Barcelona · NFC Active</p>
+        </div>
+        <Link
+          to="/plans"
+          className="shrink-0 rounded-full border bg-secondary px-2.5 py-1 text-[11px] font-semibold text-secondary-foreground"
+        >
+          {plan.name}
+        </Link>
+      </div>
 
-      <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-          Quick actions
-        </h2>
-        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-          <Quick
-            icon={door ? DoorOpen : DoorClosed}
-            label="Front door"
-            state={door ? "Open" : "Locked"}
-            active={door}
-            onClick={() => setDoor((d) => !d)}
-          />
-          <Quick
-            icon={Car}
-            label="Garage gate"
-            state={gate ? "Opening…" : "Closed"}
-            active={gate}
-            onClick={() => {
-              setGate(true);
-              setTimeout(() => setGate(false), 2500);
-            }}
-          />
-          <Quick
-            icon={Lightbulb}
-            label="Lights"
-            state={lights ? "On" : "Off"}
-            active={lights}
-            onClick={() => setLights((l) => !l)}
-          />
-          <Quick
-            icon={Blinds}
-            label="Curtains"
-            state={curtains ? "Raised" : "Lowered"}
-            active={curtains}
-            onClick={() => setCurtains((c) => !c)}
-          />
+      {/* Compact Eco Impact Bar */}
+      <section className="grid grid-cols-3 gap-2 rounded-2xl border bg-card p-3">
+        <div>
+          <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <Leaf className="size-3 text-emerald-600" /> Food saved
+          </p>
+          <p className="mt-0.5 font-mono text-base font-semibold tabular-nums">{savedFoodKg} kg</p>
+        </div>
+        <div className="border-x px-2">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            AI scans
+          </p>
+          <p className="mt-0.5 font-mono text-base font-semibold tabular-nums">{scansCount}</p>
+        </div>
+        <div className="pl-1">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+            CO₂ offset
+          </p>
+          <p className="mt-0.5 font-mono text-base font-semibold tabular-nums text-emerald-700">
+            14.2 kg
+          </p>
         </div>
       </section>
 
-      <section className="mt-6 grid gap-6 md:grid-cols-2">
-        <div
-          className={`flex items-center gap-5 rounded-3xl p-6 transition-colors ${
-            locked ? "bg-primary text-primary-foreground" : "bg-brand text-brand-foreground"
-          }`}
-        >
+      {/* Hero Hardware Card: Bike Room B NFC Locker */}
+      <section
+        className={`rounded-3xl p-4 transition-colors ${
+          bikeLocked
+            ? "bg-primary text-primary-foreground"
+            : "bg-emerald-600 text-white"
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1.5 text-sm font-semibold">
+            <Bike className="size-4" /> Bike Room B · Bay #04
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-mono text-[11px]">
+            <Zap className="size-3" /> E-bike 84%
+          </span>
+        </div>
+
+        <div className="mt-3 flex items-center gap-4">
           <button
-            onClick={toggleLock}
-            disabled={scanning}
-            aria-label={locked ? "Unlock the bike room" : "Lock the bike room"}
-            className={`grid size-20 shrink-0 place-items-center rounded-full border-4 border-current/30 ${scanning ? "animate-pulse" : ""}`}
+            onClick={triggerBikeNfc}
+            disabled={bikeScanning}
+            aria-label={bikeLocked ? "Unlock the bike room" : "Lock the bike room"}
+            className={`grid size-16 shrink-0 place-items-center rounded-2xl border-2 border-white/30 bg-white/10 transition hover:bg-white/20 ${
+              bikeScanning ? "animate-pulse" : ""
+            }`}
           >
-            {scanning ? (
-              <Nfc className="size-8" />
-            ) : locked ? (
-              <Lock className="size-8" />
+            {bikeScanning ? (
+              <Nfc className="size-7" />
+            ) : bikeLocked ? (
+              <Lock className="size-7" />
             ) : (
-              <LockOpen className="size-8" />
+              <LockOpen className="size-7" />
             )}
           </button>
-          <div>
-            <p className="flex items-center gap-2 font-semibold">
-              <Bike className="size-5" /> Bike room B
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">
+              {bikeScanning
+                ? "Authenticating NFC…"
+                : bikeLocked
+                  ? "Locked · Tap to unlock"
+                  : "Unlocked · Bay #04 open"}
             </p>
-            <p className="mt-1 text-sm opacity-80">
-              {scanning
-                ? "Hold your phone near the NFC reader…"
-                : locked
-                  ? "Locked – tap to unlock"
-                  : "Unlocked – tap to lock"}
+            <p className="mt-0.5 text-xs opacity-80">
+              NFC phone + backup key card · Auto-relocks in 30s
             </p>
+            <Link
+              to="/model3d"
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold underline decoration-white/50 underline-offset-2"
+            >
+              <Box className="size-3" /> Inspect 3D locker model
+            </Link>
           </div>
         </div>
+      </section>
 
-        <div className="rounded-3xl border bg-card p-6">
-          <p className="flex items-center gap-2 font-semibold">
-            <Recycle className="size-5 text-brand" /> Waste collection
-          </p>
-          <div className="mt-3 space-y-2 text-sm">
-            <div className="flex justify-between rounded-xl bg-secondary px-4 py-2.5">
-              <span className="font-medium">Organic (Brown bin)</span>
-              <span className="text-muted-foreground">Tonight 21:00</span>
+      {/* Quick Smart Controls */}
+      <section>
+        <h2 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          Building &amp; Apt 4B Access
+        </h2>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            onClick={toggleDoor}
+            className={`flex flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition ${
+              doorOpen ? "bg-primary text-primary-foreground" : "bg-card hover:border-primary/40"
+            }`}
+          >
+            <span
+              className={`grid size-9 place-items-center rounded-xl ${
+                doorOpen ? "bg-white/15" : "bg-secondary text-primary"
+              }`}
+            >
+              {doorOpen ? <DoorOpen className="size-4" /> : <DoorClosed className="size-4" />}
+            </span>
+            <div>
+              <p className="text-sm font-semibold">Front door</p>
+              <p className={`text-xs ${doorOpen ? "opacity-80" : "text-muted-foreground"}`}>
+                {doorOpen ? "Unlocked (NFC)" : "Locked"}
+              </p>
             </div>
-            <div className="flex justify-between rounded-xl bg-secondary px-4 py-2.5">
-              <span className="font-medium">Plastic &amp; packaging (Yellow bin)</span>
-              <span className="text-muted-foreground">Tomorrow</span>
+          </button>
+
+          <button
+            onClick={triggerGate}
+            className={`flex flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition ${
+              gateOpening ? "bg-primary text-primary-foreground" : "bg-card hover:border-primary/40"
+            }`}
+          >
+            <span
+              className={`grid size-9 place-items-center rounded-xl ${
+                gateOpening ? "bg-white/15" : "bg-secondary text-primary"
+              }`}
+            >
+              <Car className="size-4" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold">Garage gate</p>
+              <p className={`text-xs ${gateOpening ? "opacity-80" : "text-muted-foreground"}`}>
+                {gateOpening ? "Opening…" : "Closed"}
+              </p>
             </div>
+          </button>
+
+          {/* Interactive Smart Lights Card */}
+          <div className="rounded-2xl border bg-card p-3.5">
+            <div className="flex items-center justify-between">
+              <button
+                onClick={() => setLightsOn(!lightsOn)}
+                className={`grid size-9 place-items-center rounded-xl transition ${
+                  lightsOn ? "bg-amber-400/25 text-amber-700" : "bg-secondary text-muted-foreground"
+                }`}
+                aria-label="Toggle lights"
+              >
+                <Lightbulb className="size-4" />
+              </button>
+              <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+                {lightsOn ? `${lightLevel}%` : "Off"}
+              </span>
+            </div>
+            <p className="mt-2 text-sm font-semibold">Lights</p>
+            <input
+              type="range"
+              min={10}
+              max={100}
+              value={lightsOn ? lightLevel : 0}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setLightLevel(v);
+                setLightsOn(v > 0);
+              }}
+              aria-label="Light brightness"
+              className="mt-1.5 h-1.5 w-full cursor-pointer accent-primary"
+            />
           </div>
+
+          {/* Interactive Smart Curtains Card */}
+          <div className="rounded-2xl border bg-card p-3.5">
+            <div className="flex items-center justify-between">
+              <button
+                onClick={() => setCurtainPct(curtainPct > 50 ? 0 : 100)}
+                className={`grid size-9 place-items-center rounded-xl transition ${
+                  curtainPct > 0 ? "bg-primary/15 text-primary" : "bg-secondary text-muted-foreground"
+                }`}
+                aria-label="Toggle curtains"
+              >
+                <Blinds className="size-4" />
+              </button>
+              <span className="font-mono text-xs font-semibold tabular-nums text-muted-foreground">
+                {curtainPct}%
+              </span>
+            </div>
+            <p className="mt-2 text-sm font-semibold">Curtains</p>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={curtainPct}
+              onChange={(e) => setCurtainPct(Number(e.target.value))}
+              aria-label="Curtain position"
+              className="mt-1.5 h-1.5 w-full cursor-pointer accent-primary"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Today's Actionable Eco Reminders */}
+      <section className="rounded-2xl border bg-card p-4">
+        <div className="flex items-center justify-between">
+          <h2 className="flex items-center gap-1.5 text-sm font-semibold">
+            <Recycle className="size-4 text-emerald-600" /> Today’s Reminders
+          </h2>
           <Link
             to="/living"
-            className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-0.5 text-xs font-semibold text-primary hover:underline"
           >
-            More in Flick Living <ChevronRight className="size-4" />
+            Open Living <ChevronRight className="size-3.5" />
           </Link>
         </div>
-      </section>
 
-      <section className="mt-6 grid gap-6 md:grid-cols-2">
-        <Link
-          to="/improve"
-          className="group rounded-3xl border bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"
-        >
-          <p className="flex items-center gap-2 font-display text-2xl font-semibold">
-            <Vote className="size-6 text-accent" /> Flick Improve
-          </p>
-          <p className="mt-2 text-muted-foreground">
-            Suggest improvements, vote and follow how they get implemented in your building.
-          </p>
-          <p className="mt-4 text-sm font-semibold text-primary group-hover:underline">Open →</p>
-        </Link>
-        <Link
-          to="/living"
-          className="group rounded-3xl border bg-card p-6 transition hover:-translate-y-1 hover:shadow-lg"
-        >
-          <p className="flex items-center gap-2 font-display text-2xl font-semibold">
-            <Recycle className="size-6 text-brand" /> Flick Living
-          </p>
-          <p className="mt-2 text-muted-foreground">
-            Waste sorting AI, bookings, announcements, maintenance reports and food expiry dates.
-          </p>
-          <p className="mt-4 text-sm font-semibold text-primary group-hover:underline">Open →</p>
-        </Link>
-      </section>
+        <div className="mt-3 space-y-2 text-xs">
+          <div className="flex items-center justify-between rounded-xl bg-amber-50 px-3 py-2.5">
+            <span className="flex items-center gap-2 font-medium text-amber-950">
+              <span className="size-2.5 rounded-full bg-amber-800" />
+              Organic (Brown bin)
+            </span>
+            <span className="font-mono text-[11px] font-semibold text-amber-900">Tonight 21:00</span>
+          </div>
 
-      <footer className="py-8 text-center text-sm text-muted-foreground">© 2026 Flick</footer>
+          <div className="flex items-center justify-between rounded-xl bg-yellow-50 px-3 py-2.5">
+            <span className="flex items-center gap-2 font-medium text-yellow-950">
+              <span className="size-2.5 rounded-full bg-yellow-400" />
+              Plastic &amp; cans (Yellow bin)
+            </span>
+            <span className="font-mono text-[11px] font-semibold text-yellow-900">Tomorrow</span>
+          </div>
+
+          {urgentFood && (
+            <Link
+              to="/living"
+              className="flex items-center justify-between rounded-xl bg-rose-50 px-3 py-2.5 text-rose-900"
+            >
+              <span className="flex items-center gap-2 font-medium">
+                <AlertTriangle className="size-3.5 text-rose-600" />
+                Fridge: {urgentFood.name}
+              </span>
+              <span className="font-mono text-[11px] font-semibold">Use soon →</span>
+            </Link>
+          )}
+        </div>
+      </section>
     </main>
-  );
-}
-
-function Quick({
-  icon: I,
-  label,
-  state,
-  active,
-  onClick,
-}: {
-  icon: typeof Lightbulb;
-  label: string;
-  state: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={`flex flex-col items-start gap-3 rounded-3xl border p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md ${
-        active ? "bg-primary text-primary-foreground" : "bg-card"
-      }`}
-    >
-      <span
-        className={`grid size-11 place-items-center rounded-2xl ${active ? "bg-primary-foreground/15" : "bg-secondary"}`}
-      >
-        <I className="size-5" />
-      </span>
-      <span>
-        <span className="block font-semibold">{label}</span>
-        <span className={`text-sm ${active ? "opacity-75" : "text-muted-foreground"}`}>
-          {state}
-        </span>
-      </span>
-    </button>
   );
 }
